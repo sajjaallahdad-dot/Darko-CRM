@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Activity, Bell, CalendarDays, CheckCircle2, ChevronDown, Coffee, Download, LayoutDashboard, LogOut, Menu, Plus, Search, Settings, ShoppingBag, Target, Users, X } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 
-type Customer = { id:string; customer_code?:string; name:string; customer_type:'home'|'supermarket'|'cafe'; phone?:string; city?:string; status:string };
+type Customer = { id:string; customer_code?:string|null; name:string; customer_type:'home'|'supermarket'|'cafe'; phone?:string|null; city?:string|null; status:string };
 const demo:Customer[] = [
 {id:'1',customer_code:'DAR-000286',name:'کافه رُستا',customer_type:'cafe',phone:'0912 345 6789',city:'تهران',status:'active'},
 {id:'2',customer_code:'DAR-000285',name:'سوپرمارکت هایپریوم',customer_type:'supermarket',phone:'0912 222 3344',city:'دماوند',status:'prospect'},
