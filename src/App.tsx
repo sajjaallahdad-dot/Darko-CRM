@@ -23,7 +23,7 @@ export default function App(){
 async function importCsv(file:File){
  setImportMessage('در حال بررسی فایل...');
  const text=await file.text();
- const lines=text.replace(/^\\uFEFF/,'').split(/\\r?\\n/).filter(line=>line.trim());
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(line=>line.trim());
  if(lines.length<2){setImportMessage('فایل خالی است یا فقط عنوان ستون‌ها را دارد.');return;}
  const delimiter=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?';':',';
  const headers=parseCsvRow(lines[0],delimiter).map(v=>v.trim().toLowerCase());
@@ -34,7 +34,7 @@ async function importCsv(file:File){
  const ci=find(['city','شهر','موقعیت']);
  const si=find(['status','وضعیت']);
  if(ni<0){setImportMessage('ستون نام مشتری پیدا نشد. عنوان ستون باید name یا نام مشتری باشد.');return;}
- const normalize=(v:string)=>v.replace(/[\\s\\-()+]/g,'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+ const normalize=(v:string)=>v.replace(/[\s\-()+]/g,'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
  const seen=new Set(customers.map(c=>normalize(c.phone||'')).filter(Boolean));
  const rows:any[]=[];let skipped=0;
  for(const line of lines.slice(1)){
