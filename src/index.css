@@ -65,3 +65,5 @@
 .store-empty p{font-size:10px;color:#888}
 @media(max-width:850px){.store-layout{grid-template-columns:1fr}.store-results{max-height:260px}}
 @media(max-width:500px){.purchase-grid{grid-template-columns:1fr}.store-customer-top{flex-direction:column}.store-customer-actions{flex-wrap:wrap}}
+
+.store-error{grid-column:1/-1;background:#342323;color:#efaaa2;border:1px solid #6b3b38;border-radius:8px;padding:10px;font-size:10px}
